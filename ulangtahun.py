@@ -1,10 +1,8 @@
 from datetime import date, datetime, timedelta
 
 data_mahasiswa = [
-    {"NIM": "M001", "Nama": "Andi", "Prodi": "PTIK", "Tanggal Lahir": "20-12-2006"},
-    {"NIM": "M002", "Nama": "Budi", "Prodi": "PTIK", "Tanggal Lahir": "25-12-2006"},
-    {"NIM": "M003", "Nama": "Citra", "Prodi": "PTIK", "Tanggal Lahir": "03-01-2007"},
-]
+    {"NIM": "", "Nama": "", "Prodi": "", "Tanggal Lahir": "DD-MM-YYYY"}
+    ]
 
 def buat_ulang_tahun(lahir, tahun):
     hari = lahir.day
@@ -17,11 +15,11 @@ def buat_ulang_tahun(lahir, tahun):
     return date(tahun, bulan, hari)
 
 def menu_ulang_tahun():
-    hari_ini = date(2026, 12, 14)
+    hari_ini = date(YYYY, MM, DD)
     batas = hari_ini + timedelta(days=14)
     jumlah = 0
 
-    print("Mahasiswa yang akan berulang tahun:")
+    print("Adakah Mahasiswa yang akan berulang tahun?:")
     print("Tanggal Hari Ini:", hari_ini.strftime("%d-%m-%Y"))
     print("Periode Ulang Tahun:", hari_ini.strftime("%d-%m-%Y"), "sampai", batas.strftime("%d-%m-%Y"))
 
@@ -47,4 +45,5 @@ def menu_ulang_tahun():
         print("Tidak ada Mahasiswa yang akan berulang tahun dalam 14 hari ke depan.")
     else:
         print("Jumlah Mahasiswa yang akan berulang tahun dalam 14 hari ke depan:", jumlah)
+
 menu_ulang_tahun()
